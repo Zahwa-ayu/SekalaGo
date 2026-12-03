@@ -228,6 +228,10 @@ Route::middleware(['auth', 'role:admin', 'admin.ability'])
         Route::get('payments', [AdminPaymentController::class, 'index'])->name('payments.index');
         Route::post('payments/{payment}/refunded', [AdminPaymentController::class, 'manualRefunded'])->name('payments.refunded');
         Route::post('payments/{payment}/fee', [AdminPaymentController::class, 'correctFee'])->name('payments.fee');
+        Route::post('payments/bulk-refunded', [AdminPaymentController::class, 'bulkRefunded'])->name('payments.bulk-refunded');
+        Route::post('payments/bulk-fee', [AdminPaymentController::class, 'bulkFee'])->name('payments.bulk-fee');
+        Route::post('payments/{payment}/retry-refund', [AdminPaymentController::class, 'retryRefund'])->name('payments.retry-refund');
+        Route::get('payments/{payment}/refund-proof', [AdminPaymentController::class, 'refundProof'])->name('payments.refund-proof');
 
         // Master data: mata uang dan kurs
         Route::get('currencies', [AdminCurrencyController::class, 'index'])->name('currencies.index');
@@ -261,6 +265,8 @@ Route::middleware(['auth', 'role:admin', 'admin.ability'])
         Route::get('staff', [AdminStaffController::class, 'index'])->name('staff.index');
         Route::post('staff', [AdminStaffController::class, 'store'])->name('staff.store');
         Route::patch('staff/{user}', [AdminStaffController::class, 'update'])->name('staff.update');
+        Route::delete('staff/{user}', [AdminStaffController::class, 'destroy'])->name('staff.destroy');
+        Route::post('staff/{user}/restore', [AdminStaffController::class, 'restore'])->name('staff.restore');
 
         // Master data: kota
         Route::resource('cities', AdminCityController::class)->except(['create', 'show']);

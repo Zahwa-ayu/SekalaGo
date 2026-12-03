@@ -92,6 +92,13 @@
         'corporate' => $authUser->companyUser?->company?->company_name,
         default     => null,
     };
+    // Nama yang ditampilkan di header. Urutannya sama dengan AccountController::displayName():
+    // nama lengkap sesuai peran, lalu nama usaha (mitra), lalu email sebagai cadangan.
+    $displayName = $authUser->customer?->full_name
+        ?: $authUser->adminStaff?->full_name
+        ?: $authUser->companyUser?->full_name
+        ?: $authUser->partner?->company_name
+        ?: $authUser->email;
     // Warna border aksen menggunakan sky-500 untuk SekalaGo
     $linkBase = 'sb-item flex items-center gap-3 px-3 py-2.5 rounded-xl border-l-2 transition';
 @endphp
@@ -256,10 +263,12 @@
 
             <div class="flex items-center gap-3 text-sm">
                 @include('partials.notification-bell', ['tone' => 'light'])
-                <span class="hidden sm:block font-semibold text-slate-600">{{ $authUser->email }}</span>
+                {{-- Tampilkan nama; email muncul sebagai tooltip saat kursor diarahkan --}}
+                <span class="hidden sm:block font-semibold text-slate-600 truncate max-w-[180px]"
+                      title="{{ $authUser->email }}">{{ $displayName }}</span>
                 <!-- Avatar Profil: Solid Sky Blue -->
                 <div class="w-9 h-9 rounded-full bg-sky-500 text-white font-black flex items-center justify-center shadow-md shadow-sky-500/20">
-                    {{ strtoupper(substr($authUser->email, 0, 1)) }}
+                    {{ mb_strtoupper(mb_substr($displayName, 0, 1)) }}
                 </div>
             </div>
         </header>

@@ -244,7 +244,7 @@
             </div>
 
             <div class="md:col-span-2 flex gap-3 mt-2">
-                <button id="fSubmit" class="px-6 py-2.5 text-sm font-semibold text-white bg-sagara-blue hover:bg-sagara-navy rounded-xl shadow-md transition">
+                <button id="fSubmit" class="px-6 py-2.5 text-sm font-semibold text-white bg-sky-500 hover:bg-sky-600 rounded-xl shadow-md transition">
                     {{ __('ui.add_facility') }}
                 </button>
                 <button type="button" onclick="closeModal()"

@@ -7,7 +7,7 @@ use App\Models\Facility;
 use App\Models\Hotel;
 use App\Models\NearbyPlace;
 use App\Models\Partner;
-use App\Services\TranslationService;
+use App\Services\ManualTranslations;
 use App\Support\ActivityLogger;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -17,7 +17,7 @@ class HotelController extends Controller
 {
     use PartnerHelpers;
 
-    public function __construct(private TranslationService $translations)
+    public function __construct(private ManualTranslations $translations)
     {
     }
 
@@ -50,12 +50,7 @@ class HotelController extends Controller
         $hotel = DB::transaction(function () use ($partner, $data) {
             $hotel = $partner->hotels()->create($this->hotelAttributes($data));
 
-            $this->translations->sync(
-                $hotel,
-                $data['source_locale'],
-                $this->sourceText($data),
-                $data['overrides'] ?? []
-            );
+            $this->translations->sync($hotel, $data['name'], $data['description'] ?? null);
 
             $hotel->facilities()->sync($data['facilities'] ?? []);
             $this->syncNearby($hotel, $data['nearby'] ?? []);
@@ -97,12 +92,7 @@ class HotelController extends Controller
 
             $hotel->update($changes);
 
-            $this->translations->sync(
-                $hotel,
-                $data['source_locale'],
-                $this->sourceText($data),
-                $data['overrides'] ?? []
-            );
+            $this->translations->sync($hotel, $data['name'], $data['description'] ?? null);
 
             $hotel->facilities()->sync($data['facilities'] ?? []);
             $this->syncNearby($hotel, $data['nearby'] ?? []);
@@ -121,8 +111,8 @@ class HotelController extends Controller
 
     private function validated(Request $request): array
     {
-        return $request->validate([
-            'city_id' => ['required', 'integer', 'exists:cities,id'],
+        return $request->validate(array_merge([
+            'city_id'                 => ['required', 'integer', 'exists:cities,id'],
             'area'                    => ['nullable', 'string', 'max:100'],
             'address'                 => ['nullable', 'string', 'max:255'],
             'latitude'                => ['nullable', 'numeric', 'between:-90,90', 'required_with:longitude'],
@@ -136,13 +126,7 @@ class HotelController extends Controller
             'nearby.*.name'           => ['nullable', 'string', 'max:120'],
             'nearby.*.type'           => ['nullable', Rule::in(NearbyPlace::TYPES)],
             'nearby.*.distance_km'    => ['nullable', 'numeric', 'min:0', 'max:999'],
-            'source_locale'           => ['required', Rule::in(array_keys(config('sekalago.locales')))],
-            'name'                    => ['required', 'string', 'max:255'],
-            'description'             => ['nullable', 'string', 'max:2000'],
-            'overrides'               => ['nullable', 'array'],
-            'overrides.*.name'        => ['nullable', 'string', 'max:255'],
-            'overrides.*.description' => ['nullable', 'string', 'max:2000'],
-        ]);
+        ], ManualTranslations::rules()));
     }
 
     private function hotelAttributes(array $data): array
@@ -157,7 +141,7 @@ class HotelController extends Controller
             'star_rating'    => $data['star_rating'] ?? null,
             'check_in_time'  => $data['check_in_time'],
             'check_out_time' => $data['check_out_time'],
-            'source_locale'  => $data['source_locale'],
+            'source_locale'  => 'id',
         ];
     }
 

@@ -77,8 +77,15 @@
 
         {{-- DAFTAR --}}
         <div class="bg-white rounded-3xl border border-slate-100 shadow-md overflow-hidden">
-            <div class="px-6 pt-6 pb-4">
+            <div class="px-6 pt-6 pb-4 flex flex-wrap items-center justify-between gap-3">
                 <x-search-bar :placeholder="__('ui.staff_search')" />
+
+                <div class="flex gap-2">
+                    <a href="{{ route('admin.staff.index') }}"
+                       class="px-3.5 py-2 rounded-xl text-xs font-bold transition {{ ! $showRemoved ? 'bg-sagara-navy text-white shadow-md' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">{{ __('ui.staff_team') }}</a>
+                    <a href="{{ route('admin.staff.index', ['removed' => 1]) }}"
+                       class="px-3.5 py-2 rounded-xl text-xs font-bold transition {{ $showRemoved ? 'bg-sagara-navy text-white shadow-md' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">{{ __('ui.staff_removed_tab') }}</a>
+                </div>
             </div>
 
             <div class="overflow-x-auto">
@@ -118,6 +125,22 @@
                                             <button class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-sky-100 hover:text-sky-700 text-slate-700 text-xs font-bold transition">{{ __('ui.save_changes') }}</button>
                                         @endunless
                                     </form>
+
+                                    @if ($member->adminStaff?->removed_at)
+                                    <form method="POST" action="{{ route('admin.staff.restore', $member) }}" class="mt-2">
+                                        @csrf
+                                        <button class="text-xs font-bold text-emerald-600 hover:underline">{{ __('ui.staff_restore') }}</button>
+                                    </form>
+                                    @elseif (! $self)
+                                    <div class="mt-2">
+                                        @include('partials.delete', [
+                                            'action'  => route('admin.staff.destroy', $member),
+                                            'title'   => 'Hapus data ini?',
+                                            'message' => $member->adminStaff?->full_name ?? $member->email,
+                                            'label'   => __('ui.delete'),
+                                        ])
+                                    </div>
+                                    @endif
                                 </td>
                             </tr>
                         @empty

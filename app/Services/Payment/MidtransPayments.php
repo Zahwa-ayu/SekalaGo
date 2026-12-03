@@ -13,7 +13,7 @@ use Illuminate\Validation\ValidationException;
 class MidtransPayments
 {
     /** Metode yang refund-nya bisa diminta lewat API; metode lain (VA, transfer bank, gerai) dikembalikan manual. */
-    private const REFUNDABLE = ['credit_card', 'gopay', 'shopeepay', 'qris', 'dana'];
+    public const REFUNDABLE = ['gopay', 'shopeepay', 'dana', 'qris', 'credit_card'];
 
     public function __construct(
         private MidtransClient $client,
@@ -252,4 +252,45 @@ class MidtransPayments
     {
         throw ValidationException::withMessages(['payment' => __('ui.' . $key)]);
     }
+
+    /**
+ * Coba lagi refund otomatis untuk pembayaran yang sempat jatuh ke refund manual.
+ *
+ * @return array{ok: bool, message: string}
+ */
+public function retryRefund(Payment $payment): array
+{
+    abort_unless($payment->refund_status === 'manual_pending' && in_array($payment->payment_type, self::REFUNDABLE, true), 404);
+
+    $amount = (int) ($payment->refund_amount ?: $payment->amount);
+
+    try {
+        $result = $this->client->refund(
+            $payment->order_id,
+            $amount,
+            'RF-' . $payment->id . '-' . now()->timestamp,
+            'Pembatalan ' . ($payment->booking?->booking_code ?? $payment->order_id)
+        );
+    } catch (\Throwable $e) {
+        report($e);
+
+        return ['ok' => false, 'message' => $e->getMessage()];
+    }
+
+    if (($result['status_code'] ?? null) === '200') {
+        $payment->update([
+            'status'           => 'refunded',
+            'refund_status'    => 'done',
+            'refund_amount'    => $amount,
+            'refund_reference' => $result['refund_key'] ?? null,
+            'refunded_at'      => now(),
+        ]);
+
+        Booking::whereKey($payment->booking_id)->update(['refund_reference' => 'MT-RF-' . $payment->id]);
+
+        return ['ok' => true, 'message' => ''];
+    }
+
+    return ['ok' => false, 'message' => (string) ($result['status_message'] ?? __('ui.refund_retry_rejected'))];
+}
 }

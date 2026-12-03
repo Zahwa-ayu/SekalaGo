@@ -164,5 +164,8 @@ return [
         'partner_reply' => 'balasan',
         'partner_response' => 'tanggapan',
         'reason' => 'alasan',
+
+        'description.id' => 'deskripsi Indonesia',
+        'description.en' => 'deskripsi English',
     ],
 ];

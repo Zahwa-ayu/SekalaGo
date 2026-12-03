@@ -22,9 +22,9 @@
     </ul>
 @endif
 
-{{-- NAMA DAN DESKRIPSI (per bahasa) --}}
+{{-- NAMA DAN DESKRIPSI --}}
 <div class="{{ $card }} space-y-5">
-    @include('partials.translation-fields', ['model' => $hotel, 'nameLabel' => __('ui.hotel_name')])
+    @include('partials.name-description-fields', ['record' => $hotel ?? null, 'nameLabel' => __('ui.hotel_name_label')])
 </div>
 
 {{-- LOKASI --}}

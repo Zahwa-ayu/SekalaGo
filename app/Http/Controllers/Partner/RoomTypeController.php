@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Facility;
 use App\Models\Hotel;
 use App\Models\RoomType;
-use App\Services\TranslationService;
+use App\Services\ManualTranslations;
 use App\Support\ActivityLogger;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
@@ -17,7 +17,7 @@ class RoomTypeController extends Controller
 {
     use PartnerHelpers;
 
-    public function __construct(private TranslationService $translations)
+    public function __construct(private ManualTranslations $translations)
     {
     }
 
@@ -50,12 +50,7 @@ class RoomTypeController extends Controller
         $roomType = DB::transaction(function () use ($hotel, $data) {
             $roomType = $hotel->roomTypes()->create($this->roomAttributes($data));
 
-            $this->translations->sync(
-                $roomType,
-                $data['source_locale'],
-                $this->sourceText($data),
-                $data['overrides'] ?? []
-            );
+            $this->translations->sync($roomType, $data['name'], $data['description'] ?? null);
 
             $roomType->facilities()->sync($data['facilities'] ?? []);
 
@@ -87,12 +82,7 @@ class RoomTypeController extends Controller
         DB::transaction(function () use ($roomType, $data) {
             $roomType->update($this->roomAttributes($data));
 
-            $this->translations->sync(
-                $roomType,
-                $data['source_locale'],
-                $this->sourceText($data),
-                $data['overrides'] ?? []
-            );
+            $this->translations->sync($roomType, $data['name'], $data['description'] ?? null);
 
             $roomType->facilities()->sync($data['facilities'] ?? []);
         });
@@ -113,29 +103,26 @@ class RoomTypeController extends Controller
 
     private function validated(Request $request): array
     {
-        return $request->validate([
-            'base_price'              => ['required', 'integer', 'min:0'],
-            'capacity'                => ['required', 'integer', 'between:1,20'],
-            'bed_type'                => ['required', Rule::in(RoomType::BED_TYPES)],
-            'bed_count'               => ['required', 'integer', 'between:1,6'],
-            'smoking_allowed'         => ['required', 'in:0,1'],
-            'meal_plan'               => ['required', Rule::in(RoomType::MEAL_PLANS)],
-            'total_rooms'             => ['required', 'integer', 'between:1,1000'],
-            'facilities'              => ['nullable', 'array'],
-            'facilities.*'            => [Rule::exists('facilities', 'id')->whereIn('scope', ['room', 'both'])],
-            'source_locale'           => ['required', Rule::in(array_keys(config('sekalago.locales')))],
-            'name'                    => ['required', 'string', 'max:255'],
-            'description'             => ['nullable', 'string', 'max:2000'],
-            'overrides'               => ['nullable', 'array'],
-            'overrides.*.name'        => ['nullable', 'string', 'max:255'],
-            'overrides.*.description' => ['nullable', 'string', 'max:2000'],
-        ]);
+        return $request->validate(array_merge([
+            'base_price'      => ['required', 'integer', 'min:0'],
+            'capacity'        => ['required', 'integer', 'between:1,20'],
+            'bed_type'        => ['required', Rule::in(RoomType::BED_TYPES)],
+            'bed_count'       => ['required', 'integer', 'between:1,6'],
+            'smoking_allowed' => ['required', 'in:0,1'],
+            'meal_plan'       => ['required', Rule::in(RoomType::MEAL_PLANS)],
+            'total_rooms'     => ['required', 'integer', 'between:1,1000'],
+            'facilities'      => ['nullable', 'array'],
+            'facilities.*'    => [Rule::exists('facilities', 'id')->whereIn('scope', ['room', 'both'])],
+        ], ManualTranslations::rules()));
     }
 
     private function roomAttributes(array $data): array
     {
         return Arr::only($data, [
-            'base_price', 'capacity', 'bed_type', 'bed_count', 'meal_plan', 'total_rooms', 'source_locale',
-        ]) + ['smoking_allowed' => (bool) (int) $data['smoking_allowed']];
+            'base_price', 'capacity', 'bed_type', 'bed_count', 'meal_plan', 'total_rooms',
+        ]) + [
+            'smoking_allowed' => (bool) (int) $data['smoking_allowed'],
+            'source_locale'   => 'id',
+        ];
     }
 }

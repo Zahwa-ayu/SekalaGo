@@ -81,6 +81,12 @@
                         <div class="min-w-0">
                             <div class="{{ $label }}">{{ __('ui.payment') }}</div>
                             <div class="font-bold text-slate-900">{{ __('ui.payment_status_' . $booking->payment_status) }}</div>
+
+                            @php $paidWith = $booking->payments()->whereIn('status', ['paid', 'refunded'])->latest('id')->first(); @endphp
+                            @if ($paidWith)
+                                <div class="text-xs text-slate-500">{{ __('ui.paid_with', ['method' => $paidWith->methodLabel()]) }}</div>
+                            @endif
+
                             <div class="text-xs text-slate-500 break-all">
                                 @if ($booking->payment_method === 'deposit') {{ __('ui.paid_by_deposit') }} @endif
                                 @if ($booking->payment_reference) ({{ $booking->payment_reference }}) @endif

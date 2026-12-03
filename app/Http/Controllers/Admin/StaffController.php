@@ -13,15 +13,57 @@ class StaffController extends Controller
 {
     public function index(Request $request)
     {
+        $showRemoved = $request->boolean('removed');
+
         return view('admin.staff.index', [
-            'staff' => User::where('user_type', 'admin')
+            'showRemoved' => $showRemoved,
+            'staff'       => User::where('user_type', 'admin')
                 ->with('adminStaff')
                 ->search($request->query('q'), ['email', 'phone_number', 'adminStaff.full_name', 'adminStaff.position'])
+                ->when(
+                    $showRemoved,
+                    fn ($q) => $q->whereHas('adminStaff', fn ($s) => $s->whereNotNull('removed_at')),
+                    fn ($q) => $q->whereDoesntHave('adminStaff', fn ($s) => $s->whereNotNull('removed_at'))
+                )
                 ->orderBy('email')
                 ->get(),
-            'roles' => AdminAbilities::ROLES,
+            'roles'       => AdminAbilities::ROLES,
         ]);
     }
+
+    /** "Hapus" = dikeluarkan dari daftar dan akun dinonaktifkan. Jejak auditnya tetap utuh dan bisa dipulihkan. */
+public function destroy(Request $request, User $user)
+{
+    abort_unless($user->user_type === 'admin', 404);
+
+    if ($user->id === $request->user()->id) {
+        return back()->with('error', __('ui.staff_cannot_self'));
+    }
+
+    if (AdminAbilities::roleOf($user) === AdminAbilities::SUPER && AdminAbilities::activeSupers($user->id) === 0) {
+        return back()->with('error', __('ui.staff_last_super'));
+    }
+
+    DB::transaction(function () use ($user, $request) {
+        $staff = $user->adminStaff ?? $user->adminStaff()->create(['full_name' => $user->email]);
+        $staff->update(['removed_at' => now(), 'removed_by' => $request->user()->id]);
+        $user->update(['is_active' => false]);
+    });
+
+    return back()->with('success', __('ui.staff_removed_done'));
+}
+
+public function restore(User $user)
+{
+    abort_unless($user->user_type === 'admin' && $user->adminStaff?->removed_at, 404);
+
+    DB::transaction(function () use ($user) {
+        $user->adminStaff->update(['removed_at' => null, 'removed_by' => null]);
+        $user->update(['is_active' => true]);
+    });
+
+    return back()->with('success', __('ui.staff_restored_done'));
+}
 
     public function store(Request $request)
     {
