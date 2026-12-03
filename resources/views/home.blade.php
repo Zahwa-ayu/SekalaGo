@@ -65,9 +65,9 @@
         </div>
     </section>
 
-    {{-- HASIL PENCARIAN (tetap di Beranda) --}}
+    {{-- HASIL PENCARIAN (tetap di Beranda). Saat mencari, hanya hasil yang tampil. --}}
     @if (isset($hotelSearch) || isset($carSearch))
-        <section id="results" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 scroll-mt-24">
+        <section id="results" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-12 scroll-mt-24">
             @isset($hotelSearch)
                 <div data-results-for="hotels">
                     @include('partials.hotel-results', ['search' => $hotelSearch])
@@ -80,7 +80,7 @@
                 </div>
             @endisset
         </section>
-    @endif
+    @else
 
     {{-- KOTA FAVORIT (data asli dari Master Data → Kota) --}}
     @if ($favoriteCities->isNotEmpty())
@@ -305,5 +305,7 @@
             @endforeach
         </div>
     </section>
+
+    @endif
 
 @endsection
