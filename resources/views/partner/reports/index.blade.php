@@ -22,20 +22,20 @@
 
         $cards = [
             ['fa-sack-dollar', 'preport_earnings', 'preport_earnings_hint', $money($summary['earnings']), $delta($deltas['earnings']), 'bg-emerald-100 text-emerald-600'],
-            ['fa-receipt', 'preport_gmv', 'preport_gmv_hint', $money($summary['gmv']), $delta($deltas['gmv']), 'bg-sky-100 text-sky-600'],
+            ['fa-receipt', 'preport_gmv', 'preport_gmv_hint', $money($summary['gmv']), $delta($deltas['gmv']), 'bg-sagara-blue/10 text-sagara-blue'],
             ['fa-percent', 'preport_commission', 'preport_commission_hint', $money($summary['commission']), '', 'bg-violet-100 text-violet-600'],
             ['fa-clipboard-list', 'preport_orders', null, number_format($summary['orders'], 0, ',', '.'), $delta($deltas['orders']), 'bg-amber-100 text-amber-600'],
             ['fa-moon', 'preport_units', 'preport_units_hint', number_format($summary['units'], 0, ',', '.'), '', 'bg-teal-100 text-teal-600'],
             ['fa-ban', 'preport_cancel_fees', 'preport_cancel_fees_hint', $money($summary['cancel_fee_share']), '', 'bg-red-100 text-red-600'],
         ];
 
-        $input = 'rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/30';
+        $input = 'rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sagara-blue/30';
     @endphp
 
-    <div class="space-y-6">
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
         <div class="flex flex-wrap items-end justify-between gap-3">
             <div>
-                <h1 class="text-2xl font-extrabold text-slate-900">{{ __('ui.partner_reports') }}</h1>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">{{ __('ui.partner_reports') }}</h1>
                 <p class="text-sm text-slate-500 mt-1">
                     {{ $start->format('d/m/Y') }} - {{ $end->format('d/m/Y') }}
                     &middot; {{ __('ui.vs_previous', ['from' => $prevStart->format('d/m'), 'to' => $prevEnd->format('d/m/Y')]) }}
@@ -43,8 +43,8 @@
             </div>
 
             <div class="flex items-center gap-2">
-                <a href="{{ route('partner.reports.csv', request()->query()) }}" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-sky-50 hover:text-sky-600 text-sm font-bold transition"><i class="fa-solid fa-file-csv mr-1"></i> CSV</a>
-                <a href="{{ route('partner.reports.pdf', request()->query()) }}" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-sky-50 hover:text-sky-600 text-sm font-bold transition"><i class="fa-solid fa-file-pdf mr-1"></i> PDF</a>
+                <a href="{{ route('partner.reports.csv', request()->query()) }}" class="px-4 py-2.5 rounded-xl bg-white border border-sagara-blue text-sagara-blue hover:bg-sagara-blue hover:text-white text-sm font-bold transition"><i class="fa-solid fa-file-csv mr-1"></i> CSV</a>
+                <a href="{{ route('partner.reports.pdf', request()->query()) }}" class="px-4 py-2.5 rounded-xl bg-white border border-sagara-blue text-sagara-blue hover:bg-sagara-blue hover:text-white text-sm font-bold transition"><i class="fa-solid fa-file-pdf mr-1"></i> PDF</a>
             </div>
         </div>
 
@@ -82,7 +82,7 @@
                     @endforeach
 
                     <i class="fa-solid fa-hotel text-slate-400"></i>
-                    <select name="item" onchange="this.form.submit()" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/30">
+                    <select name="item" onchange="this.form.submit()" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sagara-blue/30">
                         <option value="">{{ __('ui.all_items') }}</option>
                         @foreach ($itemOptions as $option)
                             <option value="{{ $option['key'] }}" @selected(($filters['item'] ?? '') === $option['key'])>{{ $option['label'] }}</option>
@@ -135,17 +135,17 @@
 
         {{-- GRAFIK DAN PENCAIRAN --}}
         <div class="grid lg:grid-cols-3 gap-6">
-            <div class="lg:col-span-2 bg-white rounded-3xl border border-slate-100 shadow-md p-6">
+            <div class="lg:col-span-2 min-w-0 bg-white rounded-3xl border border-slate-100 shadow-md p-6">
                 <h2 class="font-extrabold text-slate-900 mb-4">{{ __('ui.preport_trend') }}</h2>
-                <div class="h-64"><canvas id="partner-chart"></canvas></div>
+                <div class="relative h-64"><canvas id="partner-chart"></canvas></div>
             </div>
 
             <div class="bg-white rounded-3xl border border-slate-100 shadow-md p-6 space-y-3 text-sm">
                 <div class="flex items-center justify-between">
                     <h2 class="font-extrabold text-slate-900">{{ __('ui.preport_payouts_title') }}</h2>
-                    <a href="{{ route('partner.payouts.index') }}" class="text-xs font-bold text-sky-600 hover:underline">{{ __('ui.view') }}</a>
+                    <a href="{{ route('partner.payouts.index') }}" class="text-xs font-bold text-sagara-blue hover:text-sagara-navy hover:underline">{{ __('ui.view') }}</a>
                 </div>
-                @foreach ([['preport_ready', $payouts['ready'], 'text-emerald-600'], ['preport_waiting', $payouts['waiting'], 'text-slate-700'], ['preport_pending', $payouts['pending'], 'text-amber-600'], ['preport_transferred', $payouts['transferred'], 'text-sky-600']] as [$label, $value, $tone])
+                @foreach ([['preport_ready', $payouts['ready'], 'text-emerald-600'], ['preport_waiting', $payouts['waiting'], 'text-slate-700'], ['preport_pending', $payouts['pending'], 'text-amber-600'], ['preport_transferred', $payouts['transferred'], 'text-sagara-blue']] as [$label, $value, $tone])
                     <div class="flex items-center justify-between gap-3">
                         <span class="text-slate-500">{{ __('ui.' . $label) }}</span>
                         <strong class="{{ $tone }}">{{ $money($value) }}</strong>
@@ -182,7 +182,7 @@
                         @forelse ($items as $item)
                             <tr>
                                 <td class="px-6 py-2.5 font-semibold text-slate-800">
-                                    <i class="fa-solid {{ $item->type === 'car' ? 'fa-car-side' : 'fa-hotel' }} text-sky-500 mr-1"></i>{{ $item->name }}
+                                    <i class="fa-solid {{ $item->type === 'car' ? 'fa-car-side' : 'fa-hotel' }} text-sagara-blue mr-1"></i>{{ $item->name }}
                                 </td>
                                 <td class="px-3 py-2.5 text-right text-slate-600">{{ $item->orders }}</td>
                                 <td class="px-3 py-2.5 text-right text-slate-600">{{ $item->units }}</td>
@@ -204,7 +204,7 @@
             <p><strong>{{ __('ui.preport_cancel_fees') }}</strong>: {{ __('ui.preport_note_cancel') }}</p>
             <p><strong>{{ __('ui.note_date_title') }}</strong>: {{ __('ui.preport_note_date') }}</p>
         </div>
-    </div>
+    </section>
 @endsection
 
 @push('scripts')

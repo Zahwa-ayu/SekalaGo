@@ -6,33 +6,33 @@
 
         $card    = 'bg-white rounded-3xl border border-slate-100 shadow-md';
         $label   = 'text-[11px] font-bold uppercase tracking-wider text-slate-400';
-        $iconBox = 'w-10 h-10 shrink-0 rounded-xl bg-sky-50 text-sky-600 border border-sky-100 flex items-center justify-center';
+        $iconBox = 'w-10 h-10 shrink-0 rounded-xl bg-sagara-blue/10 text-sagara-blue border border-sagara-blue/20 flex items-center justify-center';
     @endphp
 
     {{-- BANNER BIRU: khusus karyawan --}}
     @if (! $isFinance)
-        <div class="bg-gradient-to-br from-sky-500 via-sky-600 to-sky-700 pt-8 pb-20">
+        <div class="bg-gradient-to-br from-sagara-blue via-sagara-blue to-sagara-navy pt-8 pb-20">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-end justify-between gap-4">
                 <div class="min-w-0 space-y-2">
-                    <div class="text-[11px] font-bold uppercase tracking-wider text-sky-100">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-white/80">
                         <i class="fa-solid fa-building mr-1"></i> {{ __('ui.corp_dashboard') }}
                     </div>
 
                     <h1 class="text-2xl sm:text-3xl font-extrabold text-white drop-shadow-sm break-words">{{ $company->company_name }}</h1>
 
-                    <div class="flex flex-wrap items-center gap-2 text-sm text-sky-100">
+                    <div class="flex flex-wrap items-center gap-2 text-sm text-white/80">
                         <span class="font-bold text-white">{{ $member->displayName() }}</span>
                         @if ($member->position)
                             <span>&middot;</span>
                             <span>{{ $member->position->name }}</span>
                         @endif
-                        <span class="px-2.5 py-1 rounded-full bg-white text-sky-700 text-[11px] font-bold">{{ __('ui.role_' . $member->role_in_company) }}</span>
+                        <span class="px-2.5 py-1 rounded-full bg-white text-sagara-blue text-[11px] font-bold">{{ __('ui.role_' . $member->role_in_company) }}</span>
                     </div>
                 </div>
 
                 <div class="flex flex-wrap gap-3">
                     <a href="{{ route('home') }}"
-                       class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-sky-700 text-sm font-bold shadow-lg hover:bg-sky-50 transition">
+                       class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-sagara-blue text-sm font-bold shadow-lg hover:bg-slate-50 transition">
                         <i class="fa-solid fa-magnifying-glass"></i> {{ __('ui.find_hotel') }}
                     </a>
                     <a href="{{ route('bookings.index') }}"
@@ -49,7 +49,7 @@
         {{-- HEADER POLOS: khusus Finance --}}
         @if ($isFinance)
             <div class="space-y-2">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-sky-600">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-sagara-blue">
                     <i class="fa-solid fa-building mr-1"></i> {{ __('ui.corp_dashboard') }}
                 </div>
 
@@ -61,7 +61,7 @@
                         <span>&middot;</span>
                         <span>{{ $member->position->name }}</span>
                     @endif
-                    <span class="px-2.5 py-1 rounded-full bg-sky-100 text-sky-700 text-[11px] font-bold">{{ __('ui.role_' . $member->role_in_company) }}</span>
+                    <span class="px-2.5 py-1 rounded-full bg-sagara-blue/10 text-sagara-blue text-[11px] font-bold">{{ __('ui.role_' . $member->role_in_company) }}</span>
                 </div>
             </div>
         @endif
@@ -82,7 +82,7 @@
                 @if ($budget !== null)
                     @php
                         $pct = $budget > 0 ? min(100, (int) round($spent / $budget * 100)) : 0;
-                        $bar = $pct >= 90 ? 'bg-red-500' : ($pct >= 70 ? 'bg-amber-500' : 'bg-sky-500');
+                        $bar = $pct >= 90 ? 'bg-red-500' : ($pct >= 70 ? 'bg-amber-500' : 'bg-sagara-blue');
                     @endphp
 
                     <div class="flex items-start gap-3">
@@ -123,7 +123,7 @@
                             <div class="text-xl font-black text-slate-900 mt-1 break-words">{{ format_price($company->deposit_balance, 'IDR') }}</div>
                         </div>
                         <a href="{{ route('corporate.topups.index') }}"
-                           class="mt-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-sm font-bold shadow-md shadow-sky-500/20 transition">
+                           class="mt-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sagara-blue hover:bg-sagara-navy text-white text-sm font-bold shadow-md shadow-sagara-blue/20 transition">
                             <i class="fa-solid fa-wallet"></i> {{ __('ui.topup_balance') }}
                         </a>
                     </div>
@@ -156,7 +156,7 @@
                             <div class="text-xl font-black text-slate-900 mt-1">{{ $pendingApprovals }}</div>
                         </div>
                         @if ($pendingApprovals > 0)
-                            <a href="{{ route('corporate.bookings.index') }}" class="mt-auto inline-flex items-center gap-2 text-sm font-bold text-sky-600 hover:underline">
+                            <a href="{{ route('corporate.bookings.index') }}" class="mt-auto inline-flex items-center gap-2 text-sm font-bold text-sagara-blue hover:underline">
                                 {{ __('ui.review') }} <i class="fa-solid fa-arrow-right text-xs"></i>
                             </a>
                         @endif
@@ -167,7 +167,7 @@
             {{-- TRANSAKSI TERBARU --}}
             <div class="{{ $card }} overflow-hidden">
                 <div class="px-6 py-5 border-b border-slate-100">
-                    <h2 class="font-extrabold text-slate-900"><i class="fa-solid fa-receipt text-sky-600 mr-1"></i> {{ __('ui.recent_transactions') }}</h2>
+                    <h2 class="font-extrabold text-slate-900"><i class="fa-solid fa-receipt text-sagara-blue mr-1"></i> {{ __('ui.recent_transactions') }}</h2>
                 </div>
 
                 <div class="overflow-x-auto">

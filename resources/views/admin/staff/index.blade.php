@@ -2,7 +2,7 @@
 
 @section('content')
     @php
-        $input = 'w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500';
+        $input = 'w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sagara-blue/30 focus:border-sagara-blue';
         $label = 'block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1';
         $roleTone = [
             'super_admin'   => 'bg-violet-100 text-violet-700',
@@ -37,7 +37,7 @@
         {{-- TAMBAH --}}
         <form method="POST" action="{{ route('admin.staff.store') }}" class="bg-white rounded-3xl border border-slate-100 shadow-md p-6 space-y-4">
             @csrf
-            <h2 class="font-extrabold text-slate-900"><i class="fa-solid fa-circle-plus text-sky-500 mr-1"></i> {{ __('ui.staff_add') }}</h2>
+            <h2 class="font-extrabold text-slate-900"><i class="fa-solid fa-circle-plus text-sagara-blue mr-1"></i> {{ __('ui.staff_add') }}</h2>
 
             <div class="grid sm:grid-cols-3 gap-4">
                 <div>
@@ -67,12 +67,12 @@
                 <div>
                     <label class="{{ $label }}">{{ __('ui.partner_temp_password') }}</label>
                     <input name="password" id="tempPassword" required minlength="8" maxlength="100" value="{{ old('password') }}" autocomplete="off" class="{{ $input }} font-mono">
-                    <button type="button" onclick="generatePassword()" class="text-[11px] font-bold text-sky-600 hover:underline mt-1">{{ __('ui.generate_password') }}</button>
+                    <button type="button" onclick="generatePassword()" class="text-[11px] font-bold text-sagara-blue hover:text-sagara-navy hover:underline mt-1">{{ __('ui.generate_password') }}</button>
                 </div>
             </div>
 
             <p class="text-[11px] text-slate-400">{{ __('ui.partner_temp_password_hint') }}</p>
-            <button class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-sm font-bold shadow-md shadow-sky-500/20 transition">{{ __('ui.staff_add') }}</button>
+            <button class="px-5 py-2.5 rounded-xl bg-sagara-blue hover:bg-sagara-navy text-white text-sm font-bold shadow-md shadow-sagara-blue/20 transition">{{ __('ui.staff_add') }}</button>
         </form>
 
         {{-- DAFTAR --}}
@@ -119,10 +119,10 @@
                                             @endforeach
                                         </select>
                                         <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600">
-                                            <input type="checkbox" name="is_active" value="1" @checked($member->is_active) @disabled($self) class="rounded border-slate-300 text-sky-500"> {{ __('ui.account_active') }}
+                                            <input type="checkbox" name="is_active" value="1" @checked($member->is_active) @disabled($self) class="rounded border-slate-300 text-sagara-blue"> {{ __('ui.account_active') }}
                                         </label>
                                         @unless ($self)
-                                            <button class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-sky-100 hover:text-sky-700 text-slate-700 text-xs font-bold transition">{{ __('ui.save_changes') }}</button>
+                                            <button class="px-3 py-2 rounded-xl bg-sagara-blue hover:bg-sagara-navy text-white text-xs font-bold transition">{{ __('ui.save_changes') }}</button>
                                         @endunless
                                     </form>
 

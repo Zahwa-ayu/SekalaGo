@@ -21,12 +21,12 @@
         <div class="min-w-0">
             <div class="text-xl font-extrabold text-slate-900 truncate">{{ $name }}</div>
             <div class="text-sm text-slate-500 truncate">{{ $user->email }}</div>
-            <span class="inline-block mt-2 px-2.5 py-1 rounded-full bg-sky-100 text-sky-700 text-[11px] font-bold">
+            <span class="inline-block mt-2 px-2.5 py-1 rounded-full bg-sagara-blue/10 text-sagara-blue text-[11px] font-bold">
                 {{ __('ui.role_' . $roleKey) }}
             </span>
         </div>
         <a href="{{ route('account.edit') }}"
-           class="ml-auto hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-sky-50 hover:text-sky-600 text-sm font-bold transition">
+           class="ml-auto hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-sagara-blue/10 hover:text-sagara-blue text-sm font-bold transition">
             <i class="fa-solid fa-user-pen"></i> {{ __('ui.account_edit') }}
         </a>
     </div>
@@ -56,7 +56,7 @@
                     <span class="text-slate-500">{{ __('ui.account_status') }}</span>
                     <span class="font-semibold text-slate-900">{{ __('ui.account_verification_' . $user->partner->verification_status) }}</span>
                 </div>
-                <a href="{{ route('partner.profile.edit') }}" class="inline-flex items-center gap-2 text-sm font-bold text-sky-600 hover:underline">
+                <a href="{{ route('partner.profile.edit') }}" class="inline-flex items-center gap-2 text-sm font-bold text-sagara-blue hover:underline">
                     <i class="fa-solid fa-id-card"></i> {{ __('ui.business_profile') }}
                 </a>
 
@@ -103,10 +103,10 @@
             </div>
         </div>
         <div class="flex flex-wrap gap-2">
-            <a href="{{ route('account.notifications') }}" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-sky-50 hover:text-sky-600 text-sm font-bold transition">
+            <a href="{{ route('account.notifications') }}" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-sagara-blue/10 hover:text-sagara-blue text-sm font-bold transition">
                 <i class="fa-regular fa-bell mr-1"></i> {{ __('ui.notifications') }}
             </a>
-            <a href="{{ route('account.preferences') }}" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-sky-50 hover:text-sky-600 text-sm font-bold transition">
+            <a href="{{ route('account.preferences') }}" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-sagara-blue/10 hover:text-sagara-blue text-sm font-bold transition">
                 <i class="fa-solid fa-language mr-1"></i> {{ __('ui.language_currency') }}
             </a>
         </div>

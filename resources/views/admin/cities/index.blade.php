@@ -59,8 +59,8 @@
                     <label class="inline-flex items-center gap-2"><input type="checkbox" name="is_active" value="1" checked class="rounded border-slate-300 text-sagara-blue"> {{ __('ui.city_active') }}</label>
                 </div>
             </div>
-            
-            <button class="px-5 py-2.5 text-sm font-semibold text-white bg-sky-500 hover:bg-sky-600 rounded-xl shadow-md transition">
+
+            <button class="px-5 py-2.5 text-sm font-semibold text-white bg-sagara-blue hover:bg-sagara-navy rounded-xl shadow-md transition">
                 {{ __('ui.save_changes') }}
             </button>
         </form>

@@ -10,10 +10,10 @@
         $label     = 'block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1';
         $input     = 'w-full bg-transparent font-semibold text-slate-800 text-sm focus:outline-none';
         // Gaya isian form kirim / kirim ulang MOU
-        $field      = 'w-full h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500';
+        $field      = 'w-full h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-sagara-blue/30 focus:border-sagara-blue';
         $fieldLabel = 'block text-sm font-semibold text-slate-700 mb-1.5';
-        // Tombol aksi: biru sky, sama dengan tombol Daftar/Cari di situs publik
-        $btn       = 'px-6 py-2.5 bg-sky-500 hover:bg-sky-600 text-white text-sm font-bold rounded-xl transition inline-flex items-center justify-center gap-2';
+        // Tombol aksi utama
+        $btn       = 'px-6 py-2.5 bg-sagara-blue hover:bg-sagara-navy text-white text-sm font-bold rounded-xl transition inline-flex items-center justify-center gap-2';
         $sendLabel = $partner->verification_status === 'verified' ? __('ui.mou_resend_btn') : __('ui.mou_send_btn');
     @endphp
 
@@ -120,7 +120,7 @@
 
                         <div class="mt-5">
                             <a href="{{ route('admin.partners.agreement.download', $partner) }}"
-                               class="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold border border-sky-500 text-sky-600 hover:bg-sky-500 hover:text-white rounded-xl transition">
+                               class="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold border border-sagara-blue text-sagara-blue hover:bg-sagara-blue hover:text-white rounded-xl transition">
                                 <i class="fa-solid fa-file-pdf"></i>
                                 {{ $agreement->status === 'signed' ? __('ui.download_signed_pdf') : __('ui.download_pdf') }}
                             </a>

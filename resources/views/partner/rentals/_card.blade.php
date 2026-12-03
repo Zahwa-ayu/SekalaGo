@@ -36,7 +36,7 @@
         @elseif ($stage === 'returned' && $booking->late_minutes > 0)
             <div class="text-xs text-slate-500">
                 @if ($booking->extensions->isNotEmpty())
-                    <div class="text-[11px] font-bold text-sky-600">
+                    <div class="text-[11px] font-bold text-sagara-blue">
                         <i class="fa-solid fa-calendar-plus"></i> {{ __('ui.extended_times', ['count' => $booking->extensions->count()]) }}
                     </div>
                 @endif

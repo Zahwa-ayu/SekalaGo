@@ -28,9 +28,9 @@
 
             <div class="flex flex-col md:flex-row md:items-center gap-4">
                 <input type="file" name="photos[]" multiple required accept="image/jpeg,image/png,image/webp"
-                       class="flex-1 min-w-0 text-sm text-slate-600 file:mr-4 file:rounded-xl file:border-0 file:bg-sky-50 file:px-4 file:py-2.5 file:font-bold file:text-sky-700 hover:file:bg-sky-100">
+                       class="flex-1 min-w-0 text-sm text-slate-600 file:mr-4 file:rounded-xl file:border-0 file:bg-sagara-blue/10 file:px-4 file:py-2.5 file:font-bold file:text-sagara-blue hover:file:bg-sagara-blue/20">
 
-                <button class="shrink-0 px-6 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 active:bg-sky-700 text-white text-sm font-bold shadow-md shadow-sky-500/20 transition">
+                <button class="shrink-0 px-6 py-2.5 rounded-xl bg-sagara-blue hover:bg-sagara-navy text-white text-sm font-bold shadow-md shadow-sagara-blue/20 transition">
                     <i class="fa-solid fa-upload"></i> {{ __('ui.upload_photos') }}
                 </button>
             </div>
@@ -47,11 +47,11 @@
         @else
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                 @foreach ($photos as $photo)
-                    <div class="bg-white rounded-2xl border {{ $photo->is_cover ? 'border-sky-500 ring-2 ring-sky-500/30' : 'border-slate-100' }} shadow-md overflow-hidden">
+                    <div class="bg-white rounded-2xl border {{ $photo->is_cover ? 'border-sagara-blue ring-2 ring-sagara-blue/30' : 'border-slate-100' }} shadow-md overflow-hidden">
                         <div class="relative aspect-[4/3] bg-slate-200">
                             <img src="{{ $photo->url() }}" alt="" class="w-full h-full object-cover" loading="lazy">
                             @if ($photo->is_cover)
-                                <span class="absolute top-2 left-2 px-2.5 py-1 rounded-full bg-sky-500 text-white text-[11px] font-bold">
+                                <span class="absolute top-2 left-2 px-2.5 py-1 rounded-full bg-sagara-blue text-white text-[11px] font-bold">
                                     <i class="fa-solid fa-star"></i> {{ __('ui.cover') }}
                                 </span>
                             @endif
@@ -61,7 +61,7 @@
                             @if (! $photo->is_cover)
                                 <form method="POST" action="{{ route('partner.photos.cover', $photo) }}">
                                     @csrf
-                                    <button class="font-bold text-sky-600 hover:underline">{{ __('ui.set_cover') }}</button>
+                                    <button class="font-bold text-sagara-blue hover:text-sagara-navy hover:underline">{{ __('ui.set_cover') }}</button>
                                 </form>
                             @else
                                 <span></span>

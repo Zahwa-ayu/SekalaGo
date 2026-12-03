@@ -33,8 +33,8 @@
 
     <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
         <div>
-            <a href="{{ route('admin.hotels.index') }}" class="text-xs font-bold text-sky-600 hover:underline">
-                <i class="fa-solid fa-chevron-left mr-1"></i> {{ __('ui.review_hotels') }}
+            <a href="{{ route('admin.hotels.index') }}" class="inline-flex items-center gap-2 text-sm font-bold text-sagara-blue hover:text-sagara-navy transition">
+                <i class="fa-solid fa-arrow-left"></i> {{ __('ui.review_hotels') }}
             </a>
             <div class="flex flex-wrap items-center gap-3 mt-1">
                 <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">{{ $hotel->name }}</h1>
@@ -250,9 +250,9 @@
                             <form method="POST" action="{{ route('admin.hotels.reject', $hotel) }}" class="space-y-2">
                                 @csrf
                                 <textarea name="rejection_reason" rows="3" maxlength="500" required placeholder="{{ __('ui.rejection_reason_label') }}"
-                                          class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/30">{{ old('rejection_reason') }}</textarea>
-                                <button class="w-full px-5 py-2.5 rounded-xl bg-white border border-red-200 text-red-600 hover:bg-red-50 text-sm font-bold transition">
-                                    <i class="fa-solid fa-ban mr-1"></i> {{ __('ui.reject') }}
+                                          class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sagara-blue">{{ old('rejection_reason') }}</textarea>
+                                <button class="w-full px-6 py-2.5 rounded-xl bg-red-600 text-white text-sm font-bold hover:bg-red-700 transition">
+                                    <i class="fa-solid fa-xmark"></i> {{ __('ui.reject') }}
                                 </button>
                             </form>
                         @endif

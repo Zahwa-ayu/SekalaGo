@@ -156,7 +156,7 @@
             </div>
 
             {{-- AKSI --}}
-            <button class="px-6 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 active:bg-sky-700 text-white text-sm font-bold shadow-md shadow-sky-500/20 transition">
+            <button class="px-6 py-2.5 rounded-xl bg-sagara-blue hover:bg-sagara-navy text-white text-sm font-bold shadow-md shadow-sagara-blue/20 transition">
                 <i class="fa-solid fa-check"></i> {{ __('ui.save') }}
             </button>
         </form>

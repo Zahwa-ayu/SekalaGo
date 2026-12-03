@@ -116,7 +116,7 @@
                                               onsubmit="return confirm(@js(__('ui.payout_create_confirm', ['partner' => $row['partner']->company_name, 'amount' => $money($row['eligible'])])))">
                                             @csrf
                                             <input type="hidden" name="partner_id" value="{{ $row['partner']->id }}">
-                                            <button class="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-bold transition whitespace-nowrap">
+                                            <button class="px-3.5 py-2 rounded-xl bg-sagara-blue hover:bg-sagara-navy text-white text-xs font-bold transition whitespace-nowrap">
                                                 {{ __('ui.payout_create') }}
                                             </button>
                                         </form>

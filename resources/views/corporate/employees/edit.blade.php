@@ -17,9 +17,9 @@
             </div>
 
             <div class="flex flex-wrap gap-3">
-                <button type="submit" class="px-6 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-sm font-bold shadow-md shadow-sky-500/20 transition">
-                    <i class="fa-solid fa-check"></i> {{ __('ui.save') }}
-                </button>
+<button type="submit" class="px-6 py-2.5 rounded-xl bg-sagara-blue hover:bg-sagara-navy text-white text-sm font-bold shadow-md shadow-sagara-blue/20 transition">
+    <i class="fa-solid fa-check"></i> {{ __('ui.save') }}
+</button>
                 <a href="{{ route('corporate.employees.index') }}" class="px-6 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 text-sm font-bold transition">
                     {{ __('ui.cancel') }}
                 </a>

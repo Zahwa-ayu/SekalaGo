@@ -1,19 +1,21 @@
 @extends('account.layout')
 
+@section('back')
+    <div>
+        <a href="{{ route('account.settings') }}" class="inline-flex items-center gap-2 text-sm font-bold text-sagara-blue hover:text-sagara-navy transition">
+            <i class="fa-solid fa-arrow-left"></i> {{ __('ui.back') }}
+        </a>
+    </div>
+@endsection
+
 @section('account')
     @php
         $type  = $user->user_type;
-        $input = 'w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500';
+        $input = 'w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-sagara-blue/30 focus:border-sagara-blue';
         $label = 'block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1';
         $title = 'text-[11px] font-bold uppercase tracking-wider text-slate-400';
         $card  = 'bg-white rounded-3xl border border-slate-100 shadow-md p-6 sm:p-8';
     @endphp
-
-    <div>
-        <a href="{{ route('account.settings') }}" class="inline-flex items-center gap-2 text-sm font-bold text-sky-600 hover:underline">
-            <i class="fa-solid fa-arrow-left"></i> {{ __('ui.back') }}
-        </a>
-    </div>
 
     {{-- EDIT AKUN --}}
     <form method="POST" action="{{ route('account.update') }}" class="{{ $card }} space-y-6">
@@ -58,12 +60,12 @@
 
                 @if ($type === 'corporate')
                     <p class="text-xs text-slate-500">
-                        <i class="fa-solid fa-circle-info text-sky-500"></i> {{ __('ui.account_corporate_hint') }}
+                        <i class="fa-solid fa-circle-info text-sagara-blue"></i> {{ __('ui.account_corporate_hint') }}
                     </p>
                 @endif
             </div>
         @else
-            <div class="rounded-2xl bg-sky-50 border border-sky-100 px-5 py-4 text-sm text-sky-800 space-y-1">
+            <div class="rounded-2xl bg-sagara-blue/10 border border-sagara-blue/20 px-5 py-4 text-sm text-sagara-navy space-y-1">
                 <div>{{ __('ui.business_profile_hint') }}</div>
                 <a href="{{ route('partner.profile.edit') }}" class="font-bold hover:underline">
                     <i class="fa-solid fa-id-card"></i> {{ __('ui.business_profile') }}
@@ -96,7 +98,7 @@
         </div>
 
         <div class="flex flex-wrap gap-3 pt-2">
-            <button class="px-6 py-3 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-sm font-bold shadow-md shadow-sky-500/20 transition">
+            <button class="px-6 py-3 rounded-xl bg-sagara-blue hover:bg-sagara-navy text-white text-sm font-bold shadow-md shadow-sagara-blue/20 transition">
                 {{ __('ui.save_changes') }}
             </button>
             <a href="{{ route('account.settings') }}" class="px-6 py-3 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 text-sm font-bold transition">
@@ -129,7 +131,7 @@
         </div>
         <p class="text-[11px] text-slate-400 -mt-2">{{ __('ui.password_rules_hint') }}</p>
 
-        <button class="px-6 py-3 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-sm font-bold shadow-md shadow-sky-500/20 transition">
+        <button class="px-6 py-3 rounded-xl bg-sagara-blue hover:bg-sagara-navy text-white text-sm font-bold shadow-md shadow-sagara-blue/20 transition">
             {{ __('ui.save_password') }}
         </button>
     </form>

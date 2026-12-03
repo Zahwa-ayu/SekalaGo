@@ -72,8 +72,7 @@
                                     <option value="{{ $option }}" @selected($report->status === $option)>{{ __('ui.issue_status_' . $option) }}</option>
                                 @endforeach
                             </select>
-                            <button class="px-3 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-bold transition">{{ __('ui.save_changes') }}</button>
-                        </div>
+                            <button class="px-3 py-2 rounded-xl bg-sagara-blue hover:bg-sagara-navy text-white text-xs font-bold transition">{{ __('ui.save_changes') }}</button>                        </div>
                     </form>
 
                     @if ($report->handler)<div class="text-[11px] text-slate-400">{{ __('ui.topup_decided', ['name' => $report->handler->email, 'date' => $report->updated_at->format('d/m/Y H:i')]) }}</div>@endif

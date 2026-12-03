@@ -64,7 +64,7 @@
                         <div><span class="text-slate-500">{{ __('ui.topup_sender') }}:</span> <strong>{{ $topup->sender_name ?: '-' }}</strong></div>
                         @if ($topup->note)<div class="sm:col-span-3 text-slate-600">"{{ $topup->note }}"</div>@endif
                         <div class="sm:col-span-3">
-                            <a href="{{ route('admin.topups.proof', $topup) }}" target="_blank" rel="noopener" class="font-bold text-sky-600 hover:underline">
+                            <a href="{{ route('admin.topups.proof', $topup) }}" target="_blank" rel="noopener" class="font-bold text-sagara-blue hover:text-sagara-navy hover:underline">
                                 <i class="fa-solid fa-paperclip"></i> {{ __('ui.payout_proof_view') }}
                             </a>
                         </div>

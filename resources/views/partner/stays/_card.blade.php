@@ -1,7 +1,7 @@
 @php
     $stage  = $booking->stayStage();
     $tone   = ['upcoming' => 'bg-amber-100 text-amber-700', 'in_house' => 'bg-sky-100 text-sagara-blue', 'departed' => 'bg-emerald-100 text-emerald-700', 'no_show' => 'bg-red-100 text-red-700'][$stage];
-    $accent = ['upcoming' => 'border-l-amber-400', 'in_house' => 'border-l-sky-500', 'departed' => 'border-l-emerald-500', 'no_show' => 'border-l-red-400'][$stage];
+    $accent = ['upcoming' => 'border-l-amber-400', 'in_house' => 'border-l-sagara-blue', 'departed' => 'border-l-emerald-500', 'no_show' => 'border-l-red-400'][$stage];
     $late   = $section === 'arrivals' && $booking->check_in->lt(today());
 @endphp
 
@@ -32,7 +32,7 @@
                 <span><i class="fa-solid fa-calendar-days text-slate-400 mr-1"></i>{{ $booking->check_in->format('d/m/Y') }} - {{ $booking->check_out->format('d/m/Y') }}</span>
                 <span><i class="fa-solid fa-users text-slate-400 mr-1"></i>{{ $booking->guests }} {{ __('ui.guests') }}</span>
                 @if ($booking->checked_in_at)
-                    <span class="text-sky-600 font-semibold"><i class="fa-solid fa-circle-check mr-1"></i>{{ __('ui.stay_arrived_at', ['time' => $booking->checked_in_at->format('d/m H:i')]) }}</span>
+                    <span class="text-sagara-blue font-semibold"><i class="fa-solid fa-circle-check mr-1"></i>{{ __('ui.stay_arrived_at', ['time' => $booking->checked_in_at->format('d/m H:i')]) }}</span>
                 @endif
             </div>
 
@@ -61,7 +61,7 @@
         @elseif ($section === 'in_house')
             <form method="POST" action="{{ route('partner.stays.depart', $booking) }}">
                 @csrf
-                <button class="px-4 py-2 rounded-xl bg-sagara-navy hover:bg-sagara-blue text-white text-xs font-bold transition whitespace-nowrap">{{ __('ui.stay_confirm_departure') }}</button>
+                <button class="px-4 py-2 rounded-xl bg-sagara-blue hover:bg-sagara-navy text-white text-xs font-bold transition whitespace-nowrap">{{ __('ui.stay_confirm_departure') }}</button>
             </form>
         @elseif ($section === 'recent' && $stage === 'no_show' && ! $booking->payout_id && $booking->check_out->gt(today()))
             <form method="POST" action="{{ route('partner.stays.arrive', $booking) }}">

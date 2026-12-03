@@ -1,12 +1,14 @@
 @extends('account.layout')
 
-@section('account')
+@section('back')
     <div>
-        <a href="{{ route('account.settings') }}" class="inline-flex items-center gap-2 text-sm font-bold text-sky-600 hover:underline">
+        <a href="{{ route('account.settings') }}" class="inline-flex items-center gap-2 text-sm font-bold text-sagara-blue hover:text-sagara-navy transition">
             <i class="fa-solid fa-arrow-left"></i> {{ __('ui.back') }}
         </a>
     </div>
+@endsection
 
+@section('account')
     <div class="bg-white rounded-3xl border border-slate-100 shadow-md p-6 sm:p-8">
         <h2 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-5">
             {{ __('ui.language_currency') }}
@@ -22,7 +24,7 @@
                         {{ __('ui.language') }}
                     </label>
                     <select id="locale" name="locale"
-                            class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-sky-500 focus:ring-sky-500">
+                            class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-sagara-blue focus:ring-sagara-blue">
                         @foreach ($locales as $code => $label)
                             <option value="{{ $code }}" @selected($code === $currentLocale)>{{ $label }}</option>
                         @endforeach
@@ -38,7 +40,7 @@
                         {{ __('ui.currency') }}
                     </label>
                     <select id="currency" name="currency"
-                            class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-sky-500 focus:ring-sky-500">
+                            class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-sagara-blue focus:ring-sagara-blue">
                         @foreach ($currencies as $c)
                             <option value="{{ $c->code }}" @selected($c->code === $currentCode)>
                                 {{ $c->code }}@if (!empty($c->name)) &ndash; {{ $c->name }}@endif
@@ -53,11 +55,11 @@
 
             <div class="flex items-center gap-3 pt-2">
                 <button type="submit"
-                        class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-sm font-bold shadow-md shadow-sky-500/20 transition">
+                        class="px-5 py-2.5 rounded-xl bg-sagara-blue hover:bg-sagara-navy text-white text-sm font-bold shadow-md shadow-sagara-blue/20 transition">
                     {{ __('ui.save') }}
                 </button>
                 <a href="{{ route('account.settings') }}"
-                   class="px-5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-sky-50 hover:text-sky-600 text-sm font-bold transition">
+                   class="px-5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-sagara-blue/10 hover:text-sagara-blue text-sm font-bold transition">
                     {{ __('ui.cancel') }}
                 </a>
             </div>

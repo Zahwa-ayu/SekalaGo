@@ -90,7 +90,7 @@
                     </thead>
                     <tbody class="divide-y divide-slate-100">
                         @forelse ($positions as $position)
-                            <tr class="hover:bg-sky-50/50 transition">
+                            <tr class="hover:bg-sagara-blue/5 transition">
                                 <td class="{{ $td }} font-bold text-slate-900">{{ $position->name }}</td>
                                 <td class="{{ $td }} font-bold text-sagara-blue whitespace-nowrap">{{ format_price($position->booking_limit, 'IDR') }}</td>
                                 <td class="{{ $td }} text-slate-600"><i class="fa-solid fa-users text-slate-400"></i> {{ $position->members_count }}</td>

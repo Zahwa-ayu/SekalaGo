@@ -2,7 +2,7 @@
 
 @section('account')
     @php
-        $input = 'w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500';
+        $input = 'w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-sagara-blue/30 focus:border-sagara-blue';
         $label = 'block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1';
     @endphp
 
@@ -33,7 +33,7 @@
             <input type="password" name="password_confirmation" required class="{{ $input }}">
         </div>
 
-        <button class="px-6 py-3 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-sm font-bold shadow-md shadow-sky-500/20 transition">
+        <button class="px-6 py-3 rounded-xl bg-sagara-blue hover:bg-sagara-navy text-white text-sm font-bold shadow-md shadow-sagara-blue/20 transition">
             {{ __('ui.save_password') }}
         </button>
     </form>

@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('content')
-@include('partials.activity-timeline', ['activities' => $activities, 'showActor' => false])
     <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
         <a href="{{ route('partner.hotels.index') }}" class="inline-flex items-center gap-2 text-sm font-bold text-sagara-blue hover:text-sagara-navy transition">
             <i class="fa-solid fa-arrow-left"></i> {{ __('ui.my_hotels') }}
@@ -20,7 +19,7 @@
 
                     {{-- AKSI --}}
                     <div class="flex flex-wrap gap-3">
-                        <button type="submit" class="px-6 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700 transition">
+                        <button type="submit" class="px-6 py-2.5 rounded-xl bg-sagara-blue text-white text-sm font-bold hover:bg-sagara-navy transition">
                             <i class="fa-solid fa-check"></i> {{ __('ui.save') }}
                         </button>
                         <a href="{{ route('partner.hotels.index') }}" class="px-6 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 text-sm font-bold transition">
@@ -36,5 +35,12 @@
                 </div>
             </div>
         </form>
+
+        {{-- RIWAYAT: selebar kolom isian --}}
+        <div class="grid lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 min-w-0">
+                @include('partials.activity-timeline', ['activities' => $activities, 'showActor' => false])
+            </div>
+        </div>
     </section>
 @endsection

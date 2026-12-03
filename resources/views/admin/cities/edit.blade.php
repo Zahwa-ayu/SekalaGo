@@ -93,7 +93,7 @@
                     <p class="{{ $hint }}">{{ __('ui.city_photo_hint') }}</p>
                 </div>
 
-                    <button class="w-full px-6 py-2.5 rounded-xl bg-sky-500 text-white text-sm font-bold hover:bg-sky-600 transition">
+                    <button class="w-full px-6 py-2.5 rounded-xl bg-sagara-blue text-white text-sm font-bold hover:bg-sagara-navy transition">
                         <i class="fa-solid fa-check"></i> {{ __('ui.save_changes') }}
                     </button>
                     <a href="{{ route('admin.cities.index') }}" class="block w-full text-center px-6 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 text-sm font-bold transition">

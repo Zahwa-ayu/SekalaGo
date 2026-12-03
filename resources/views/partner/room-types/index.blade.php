@@ -15,7 +15,7 @@
             <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">{{ __('ui.room_types') }}: {{ $hotel->name }}</h1>
 
             <a href="{{ route('partner.hotels.room-types.create', $hotel) }}"
-            class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 active:bg-sky-700 text-white text-sm font-bold shadow-md shadow-sky-500/20 transition">
+               class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-sagara-blue hover:bg-sagara-navy text-white text-sm font-bold shadow-md shadow-sagara-blue/20 transition">
                 <i class="fa-solid fa-plus"></i> {{ __('ui.add_room_type') }}
             </a>
         </div>

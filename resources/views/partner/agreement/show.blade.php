@@ -79,7 +79,7 @@
                                    class="w-full bg-transparent font-semibold text-slate-800 text-sm focus:outline-none">
                         </div>
 
-                        <button class="w-full py-3.5 bg-gradient-to-r from-sagara-blue to-sagara-teal hover:from-sagara-navy hover:to-sagara-blue text-white font-bold rounded-xl shadow-lg transition duration-300 flex items-center justify-center gap-2">
+                        <button class="w-full py-3.5 bg-sagara-blue hover:bg-sagara-navy text-white font-bold rounded-xl shadow-lg shadow-sagara-blue/20 transition flex items-center justify-center gap-2">
                             <i class="fa-solid fa-pen-nib"></i> {{ __('ui.mou_sign_btn') }}
                         </button>
                     </form>

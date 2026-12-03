@@ -56,7 +56,7 @@
                     </div>
 
                     <div class="flex flex-wrap gap-3 pt-5 border-t border-slate-100">
-                        <button class="px-6 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700 transition">
+                        <button class="px-6 py-2.5 rounded-xl bg-sagara-blue text-white text-sm font-bold hover:bg-sagara-navy transition">
                             <i class="fa-solid fa-check"></i> {{ __('ui.save_changes') }}
                         </button>
                         <a href="{{ route('admin.currencies.index') }}" class="px-6 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 text-sm font-bold transition">{{ __('ui.cancel') }}</a>

@@ -11,7 +11,7 @@
         ];
 
         $card  = 'bg-white rounded-3xl border border-slate-100 shadow-md';
-        $input = 'w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500';
+        $input = 'w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sagara-blue/30 focus:border-sagara-blue';
         $label = 'block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1';
     @endphp
 
@@ -26,7 +26,7 @@
 
             {{-- SALDO DEPOSIT: selebar halaman --}}
             <div class="{{ $card }} w-full flex items-center gap-3 px-6 py-5">
-                <div class="w-10 h-10 shrink-0 rounded-xl bg-sky-50 text-sky-600 border border-sky-100 flex items-center justify-center">
+                <div class="w-10 h-10 shrink-0 rounded-xl bg-sagara-blue/10 text-sagara-blue border border-sagara-blue/20 flex items-center justify-center">
                     <i class="fa-solid fa-vault"></i>
                 </div>
                 <div class="min-w-0">
@@ -46,7 +46,7 @@
 
             {{-- 1. REKENING TUJUAN (kanan di layar lebar) --}}
             <div class="min-w-0 {{ $accounts->isNotEmpty() ? 'lg:order-2' : 'lg:col-span-3' }} {{ $card }} p-6 space-y-4">
-                <h2 class="font-extrabold text-slate-900"><span class="text-sky-500">1.</span> {{ __('ui.topup_step_transfer') }}</h2>
+                <h2 class="font-extrabold text-slate-900"><span class="text-sagara-blue">1.</span> {{ __('ui.topup_step_transfer') }}</h2>
 
                 @forelse ($accounts as $account)
                     <div class="rounded-2xl bg-slate-50 p-4 space-y-2">
@@ -58,7 +58,7 @@
                         </div>
                         <button type="button"
                                 onclick="navigator.clipboard.writeText(@js(preg_replace('/\D/', '', $account->account_number))).then(() => { this.textContent = @js(__('ui.copied')) })"
-                                class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-600 hover:bg-sky-50 hover:text-sky-600 transition">
+                                class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-600 hover:bg-sagara-blue/10 hover:text-sagara-blue transition">
                             {{ __('ui.copy_number') }}
                         </button>
                     </div>
@@ -68,7 +68,7 @@
                     </div>
                 @endforelse
 
-                <div class="rounded-2xl bg-sky-50 px-4 py-3 text-xs text-sky-900">
+                <div class="rounded-2xl bg-sagara-blue/10 px-4 py-3 text-xs text-sagara-navy">
                     <i class="fa-solid fa-circle-info"></i>
                     {{ __('ui.topup_transfer_memo', ['code' => $company->corporate_code, 'minimum' => $money($minimum)]) }}
                 </div>
@@ -79,7 +79,7 @@
                 <form method="POST" action="{{ route('corporate.topups.store') }}" enctype="multipart/form-data"
                       class="lg:order-1 lg:col-span-2 min-w-0 {{ $card }} p-6 space-y-4">
                     @csrf
-                    <h2 class="font-extrabold text-slate-900"><span class="text-sky-500">2.</span> {{ __('ui.topup_step_submit') }}</h2>
+                    <h2 class="font-extrabold text-slate-900"><span class="text-sagara-blue">2.</span> {{ __('ui.topup_step_submit') }}</h2>
 
                     <div class="grid sm:grid-cols-2 gap-4">
                         <div>
@@ -106,7 +106,7 @@
                         <div class="sm:col-span-2">
                             <label class="{{ $label }}">{{ __('ui.payout_proof') }}</label>
                             <input type="file" name="proof" required accept="image/jpeg,image/png,image/webp,application/pdf"
-                                   class="block w-full text-sm text-slate-600 file:mr-3 file:px-4 file:py-2.5 file:rounded-xl file:border-0 file:bg-sky-50 file:text-sky-700 file:font-bold hover:file:bg-sky-100">
+                                   class="block w-full text-sm text-slate-600 file:mr-3 file:px-4 file:py-2.5 file:rounded-xl file:border-0 file:bg-sagara-blue/10 file:text-sagara-blue file:font-bold hover:file:bg-sagara-blue/20">
                             <p class="text-[11px] text-slate-400 mt-1">{{ __('ui.payout_proof_hint') }}</p>
                         </div>
                         <div class="sm:col-span-2">
@@ -117,7 +117,7 @@
 
                     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                         <p class="text-xs text-slate-500">{{ __('ui.topup_review_note') }}</p>
-                        <button class="shrink-0 px-6 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 active:bg-sky-700 text-white text-sm font-bold shadow-md shadow-sky-500/20 transition">
+                        <button class="shrink-0 px-6 py-2.5 rounded-xl bg-sagara-blue hover:bg-sagara-navy active:bg-sagara-navy text-white text-sm font-bold shadow-md shadow-sagara-blue/20 transition">
                             {{ __('ui.topup_submit') }}
                         </button>
                     </div>
@@ -131,7 +131,7 @@
         {{-- RIWAYAT --}}
         <div class="{{ $card }} overflow-hidden">
             <div class="px-6 py-5 border-b border-slate-100">
-                <h2 class="font-extrabold text-slate-900"><i class="fa-solid fa-clock-rotate-left text-sky-600 mr-1"></i> {{ __('ui.topup_history') }}</h2>
+                <h2 class="font-extrabold text-slate-900"><i class="fa-solid fa-clock-rotate-left text-sagara-blue mr-1"></i> {{ __('ui.topup_history') }}</h2>
             </div>
 
             <div class="overflow-x-auto">
@@ -165,7 +165,7 @@
                                 <td class="px-6 py-4 text-xs text-slate-500 whitespace-nowrap">{{ $topup->created_at->format('d/m/Y H:i') }}</td>
                                 <td class="px-6 py-4">
                                     <div class="flex justify-end items-center gap-3 text-xs font-bold whitespace-nowrap">
-                                        <a href="{{ route('corporate.topups.proof', $topup) }}" target="_blank" rel="noopener" class="text-sky-600 hover:underline">
+                                        <a href="{{ route('corporate.topups.proof', $topup) }}" target="_blank" rel="noopener" class="text-sagara-blue hover:underline">
                                             <i class="fa-solid fa-paperclip"></i> {{ __('ui.payout_proof') }}
                                         </a>
                                         @if ($topup->status === 'pending')

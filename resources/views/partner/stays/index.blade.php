@@ -6,7 +6,7 @@
         $sections = [
             ['arrivals', 'stay_arrivals_today',    $arrivals, 'border-emerald-200', 'fa-door-open',          'bg-emerald-100 text-emerald-600'],
             ['tomorrow', 'stay_arrivals_tomorrow', $tomorrow, 'border-slate-100',   'fa-calendar-day',       'bg-amber-100 text-amber-600'],
-            ['in_house', 'stay_in_house',          $inHouse,  'border-slate-100',   'fa-bed',                'bg-sky-100 text-sky-600'],
+            ['in_house', 'stay_in_house',          $inHouse,  'border-slate-100',   'fa-bed',                'bg-sagara-blue/10 text-sagara-blue'],
             ['recent',   'stay_recent',            $recent,   'border-slate-100',   'fa-clock-rotate-left',  'bg-slate-100 text-slate-600'],
         ];
     @endphp

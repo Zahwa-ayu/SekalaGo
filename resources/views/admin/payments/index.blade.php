@@ -154,7 +154,7 @@
                                         <div class="mt-1 text-[11px] text-slate-500">{{ $payment->refund_reference }}</div>
                                     @endif
                                     @if ($payment->refund_proof_path)
-                                        <a href="{{ route('admin.payments.refund-proof', $payment) }}" target="_blank" rel="noopener" class="mt-1 inline-block text-[11px] font-bold text-sky-600 hover:underline">
+                                        <a href="{{ route('admin.payments.refund-proof', $payment) }}" target="_blank" rel="noopener" class="mt-1 inline-block text-[11px] font-bold text-sagara-blue hover:text-sagara-navy hover:underline">
                                             <i class="fa-solid fa-paperclip"></i> {{ __('ui.payout_proof_view') }}
                                         </a>
                                     @endif
@@ -165,7 +165,7 @@
                                     @if ($isRefund && $payment->refundsAutomatically())
                                         <form method="POST" action="{{ route('admin.payments.retry-refund', $payment) }}" class="mb-2 w-52">
                                             @csrf
-                                            <button class="w-full px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-600 text-white text-[11px] font-bold transition">
+                                            <button class="w-full px-3 py-1.5 rounded-lg bg-sagara-blue hover:bg-sagara-navy text-white text-[11px] font-bold transition">
                                                 <i class="fa-solid fa-rotate-right"></i> {{ __('ui.refund_retry_auto') }}
                                             </button>
                                         </form>
