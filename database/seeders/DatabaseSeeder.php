@@ -16,6 +16,8 @@ class DatabaseSeeder extends Seeder
             CitySeeder::class,
             FaqSeeder::class,
             PageSeeder::class,
+            AdminStaffSeeder::class,
+            CityLinkSeeder::class,
         ]);
     }
 }

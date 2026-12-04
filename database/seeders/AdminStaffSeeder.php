@@ -11,6 +11,8 @@ class AdminStaffSeeder extends Seeder
     {
         $accounts = [
             ['bos@sekalago.test', 'Pak Bos', 'Pemilik / Direktur', 'super_admin'],
+            ['ops@sekalago.test', 'Rina Operasional', 'Admin Operasional', 'admin_ops'],
+            ['keuangan@sekalago.test', 'Dewi Keuangan', 'Admin Keuangan', 'admin_finance'],
             ['manager@sekalago.test', 'Bu Manager', 'Manager', 'manager'],
         ];
 
