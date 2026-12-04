@@ -1826,4 +1826,6 @@ return [
 'refund_retry_done' => 'Automatic refund succeeded through Midtrans.',
 'refund_retry_failed' => 'Midtrans rejected the refund: :reason. Transfer manually if needed.',
 'refund_retry_rejected' => 'Rejected by Midtrans',
+
+'vehicle_name_label' => 'Vehicle name',
 ];

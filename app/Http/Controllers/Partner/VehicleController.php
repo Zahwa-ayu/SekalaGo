@@ -4,28 +4,28 @@ namespace App\Http\Controllers\Partner;
 
 use App\Http\Controllers\Controller;
 use App\Models\Vehicle;
-use App\Services\TranslationService;
 use App\Support\ActivityLogger;
 use Illuminate\Http\Request;
 use App\Services\VehicleAvailability;
 use Illuminate\Validation\ValidationException;
 use Illuminate\Support\Facades\DB;
+use App\Services\ManualTranslations;
 use Illuminate\Validation\Rule;
 
 class VehicleController extends Controller
 {
     use PartnerHelpers;
 
-    public function __construct(private TranslationService $translations)
+    public function __construct(private ManualTranslations $translations)
     {
     }
 
     public function index(Request $request)
     {
         $vehicles = $this->partner($request)->vehicles()->with('translations', 'photos')->latest()
-        ->search($request->query('q'), ['city', 'translations.name'])
-        ->paginate((int) config('sekalago.per_page', 15))
-        ->withQueryString();
+            ->search($request->query('q'), ['city', 'translations.name'])
+            ->paginate((int) config('sekalago.per_page', 15))
+            ->withQueryString();
 
         return view('partner.vehicles.index', compact('vehicles'));
     }
@@ -43,12 +43,7 @@ class VehicleController extends Controller
         $vehicle = DB::transaction(function () use ($partner, $data) {
             $vehicle = $partner->vehicles()->create($this->vehicleAttributes($data));
 
-            $this->translations->sync(
-                $vehicle,
-                $data['source_locale'],
-                $this->sourceText($data),
-                $data['overrides'] ?? []
-            );
+            $this->translations->sync($vehicle, $data['name'], $data['description'] ?? null);
 
             return $vehicle;
         });
@@ -98,12 +93,7 @@ class VehicleController extends Controller
 
             $vehicle->update($changes);
 
-            $this->translations->sync(
-                $vehicle,
-                $data['source_locale'],
-                $this->sourceText($data),
-                $data['overrides'] ?? []
-            );
+            $this->translations->sync($vehicle, $data['name'], $data['description'] ?? null);
         });
 
         return redirect()->route('partner.vehicles.index')->with('success', __('ui.saved'));
@@ -125,41 +115,35 @@ class VehicleController extends Controller
 
     private function validated(Request $request): array
     {
-        return $request->validate([
-            'city_id' => ['required', 'integer', 'exists:cities,id'],
-            'area'                    => ['nullable', 'string', 'max:100'],
-            'address'                 => ['nullable', 'string', 'max:255'],
-            'type'                    => ['required', Rule::in(Vehicle::TYPES)],
-            'transmission'            => ['required', Rule::in(Vehicle::TRANSMISSIONS)],
-            'fuel_type'               => ['required', Rule::in(Vehicle::FUEL_TYPES)],
-            'seats'                   => ['required', 'integer', 'between:1,20'],
-            'luggage_capacity'        => ['nullable', 'integer', 'between:0,20'],
-            'model_year'              => ['nullable', 'integer', 'between:1990,' . (now()->year + 1)],
-            'features'                => ['nullable', 'array'],
-            'features.*'              => [Rule::in(array_keys(Vehicle::FEATURE_ICONS))],
-            'units'                   => ['required', 'integer', 'between:1,100'],
-            'price_per_day'           => ['required', 'integer', 'min:0'],
-            'min_days'                => ['required', 'integer', 'between:1,30'],
-            'return_time'             => ['required', 'date_format:H:i'],
-            'late_grace_minutes'      => ['required', 'integer', 'between:0,240'],
-            'late_fee_percent'        => ['required', 'integer', 'between:0,100'],
-            'driver_mode'             => ['required', Rule::in(Vehicle::DRIVER_MODES)],
-            'driver_fee_per_day'      => ['nullable', 'integer', 'min:0'],
-            'extras_note'             => ['nullable', 'string', 'max:500'],
-            'source_locale'           => ['required', Rule::in(array_keys(config('sekalago.locales')))],
-            'name'                    => ['required', 'string', 'max:255'],
-            'description'             => ['nullable', 'string', 'max:2000'],
-            'overrides'               => ['nullable', 'array'],
-            'overrides.*.name'        => ['nullable', 'string', 'max:255'],
-            'overrides.*.description' => ['nullable', 'string', 'max:2000'],
-        ]);
+        return $request->validate(array_merge([
+            'city_id'            => ['required', 'integer', 'exists:cities,id'],
+            'area'               => ['nullable', 'string', 'max:100'],
+            'address'            => ['nullable', 'string', 'max:255'],
+            'type'               => ['required', Rule::in(Vehicle::TYPES)],
+            'transmission'       => ['required', Rule::in(Vehicle::TRANSMISSIONS)],
+            'fuel_type'          => ['required', Rule::in(Vehicle::FUEL_TYPES)],
+            'seats'              => ['required', 'integer', 'between:1,20'],
+            'luggage_capacity'   => ['nullable', 'integer', 'between:0,20'],
+            'model_year'         => ['nullable', 'integer', 'between:1990,' . (now()->year + 1)],
+            'features'           => ['nullable', 'array'],
+            'features.*'         => [Rule::in(array_keys(Vehicle::FEATURE_ICONS))],
+            'units'              => ['required', 'integer', 'between:1,100'],
+            'price_per_day'      => ['required', 'integer', 'min:0'],
+            'min_days'           => ['required', 'integer', 'between:1,30'],
+            'return_time'        => ['required', 'date_format:H:i'],
+            'late_grace_minutes' => ['required', 'integer', 'between:0,240'],
+            'late_fee_percent'   => ['required', 'integer', 'between:0,100'],
+            'driver_mode'        => ['required', Rule::in(Vehicle::DRIVER_MODES)],
+            'driver_fee_per_day' => ['nullable', 'integer', 'min:0'],
+            'extras_note'        => ['nullable', 'string', 'max:500'],
+        ], ManualTranslations::rules()));
     }
 
     private function vehicleAttributes(array $data): array
     {
         return [
-            'city_id' => $data['city_id'],
-            'city'    => \App\Models\City::findOrFail($data['city_id'])->name,
+            'city_id'            => $data['city_id'],
+            'city'               => \App\Models\City::findOrFail($data['city_id'])->name,
             'area'               => $data['area'] ?? null,
             'address'            => $data['address'] ?? null,
             'type'               => $data['type'],
@@ -179,7 +163,7 @@ class VehicleController extends Controller
             // Biaya supir hanya relevan jika armada menawarkan supir
             'driver_fee_per_day' => $data['driver_mode'] === 'self_drive' ? null : ($data['driver_fee_per_day'] ?? null),
             'extras_note'        => $data['extras_note'] ?? null,
-            'source_locale'      => $data['source_locale'],
+            'source_locale'      => 'id',
         ];
     }
 }

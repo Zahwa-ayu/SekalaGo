@@ -14,9 +14,9 @@
     </ul>
 @endif
 
-{{-- NAMA DAN DESKRIPSI (per bahasa) --}}
+{{-- NAMA DAN DESKRIPSI --}}
 <div class="{{ $card }} space-y-5">
-    @include('partials.translation-fields', ['model' => $vehicle, 'nameLabel' => __('ui.vehicle_name')])
+    @include('partials.name-description-fields', ['record' => $vehicle ?? null, 'nameLabel' => __('ui.vehicle_name_label')])
 </div>
 
 {{-- SPESIFIKASI --}}

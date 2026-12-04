@@ -1831,4 +1831,6 @@ return [
 'refund_retry_done' => 'Refund otomatis berhasil lewat Midtrans.',
 'refund_retry_failed' => 'Midtrans menolak refund: :reason. Transfer manual jika perlu.',
 'refund_retry_rejected' => 'Ditolak oleh Midtrans',
+
+'vehicle_name_label' => 'Nama armada',
 ];
