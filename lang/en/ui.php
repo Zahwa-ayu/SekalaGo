@@ -1088,7 +1088,7 @@ return [
 'destination' => 'Destination or route',
 'destination_hint' => 'For example: Yogyakarta - Bromo (optional)',
 'special_requests' => 'Special requests',
-'special_requests_hint' => 'For example: high floor, non-smoking, baby seat (optional, not guaranteed)',
+'special_requests_hint' => 'E.g. baby chair (optional)',
 'license_confirm' => 'I will bring a valid driving licence and my original ID when picking up the car.',
 'business_trip_data' => 'Business trip details',
 'trip_purpose' => 'Purpose of trip',
@@ -1828,4 +1828,5 @@ return [
 'refund_retry_rejected' => 'Rejected by Midtrans',
 
 'vehicle_name_label' => 'Vehicle name',
+'car_special_requests_hint' => 'E.g. child seat (optional)',
 ];

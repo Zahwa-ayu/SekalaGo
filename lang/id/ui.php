@@ -1091,7 +1091,7 @@ return [
 'destination' => 'Tujuan atau rute',
 'destination_hint' => 'Misalnya: Yogyakarta - Bromo (opsional)',
 'special_requests' => 'Permintaan khusus',
-'special_requests_hint' => 'Misalnya: kamar lantai tinggi, bebas rokok, kursi bayi (opsional, tidak dijamin)',
+'special_requests_hint' => 'Misalnya: kursi bayi (opsional)',
 'license_confirm' => 'Saya akan membawa SIM yang masih berlaku dan KTP asli saat pengambilan mobil.',
 'business_trip_data' => 'Data perjalanan dinas',
 'trip_purpose' => 'Tujuan perjalanan',
@@ -1833,4 +1833,5 @@ return [
 'refund_retry_rejected' => 'Ditolak oleh Midtrans',
 
 'vehicle_name_label' => 'Nama armada',
+'car_special_requests_hint' => 'Misalnya: kursi anak (opsional)',
 ];

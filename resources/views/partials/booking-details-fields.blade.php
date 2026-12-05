@@ -65,7 +65,7 @@
 
         <div>
             <label class="{{ $label }}">{{ __('ui.special_requests') }}</label>
-            <textarea name="special_requests" rows="2" maxlength="500" placeholder="{{ __('ui.special_requests_hint') }}" class="{{ $input }}">{{ old('special_requests') }}</textarea>
+            <textarea name="special_requests" rows="2" maxlength="500" placeholder="{{ $isCar ? __('ui.car_special_requests_hint') : __('ui.special_requests_hint') }}" class="{{ $input }}">{{ old('special_requests') }}</textarea>
         </div>
 
         @if ($isCar && $self)

@@ -45,8 +45,8 @@ return [
         'default'       => ['percent' => 0.0, 'fixed' => 4000],
         'bank_transfer' => ['percent' => 0.0, 'fixed' => 4000],   // virtual account BCA, BNI, BRI, Permata
         'echannel'      => ['percent' => 0.0, 'fixed' => 4000],   // Mandiri Bill
-        'gopay'         => ['percent' => 2.0, 'fixed' => 0],
-        'shopeepay'     => ['percent' => 2.0, 'fixed' => 0],
+        'gopay'         => ['percent' => 0.7, 'fixed' => 0],
+        'shopeepay'     => ['percent' => 1.7, 'fixed' => 0],
         'qris'          => ['percent' => 0.7, 'fixed' => 0],
         'credit_card'   => ['percent' => 2.9, 'fixed' => 2000],
         'cstore'        => ['percent' => 0.0, 'fixed' => 5000],   // Indomaret, Alfamart
@@ -54,13 +54,5 @@ return [
 
     // PPN atas biaya gateway (persen). Isi 0 jika tarif di atas sudah termasuk PPN.
     'gateway_vat_percent' => 11,
-
-    // 'contact' => [
-    // 'email'    => env('CONTACT_EMAIL', 'support@sekalago.test'),
-    // 'phone'    => env('CONTACT_PHONE', '+62 274 000 000'),
-    // 'whatsapp' => env('CONTACT_WHATSAPP', '+62 812 0000 0000'),
-    // 'address'  => env('CONTACT_ADDRESS', 'Yogyakarta, Indonesia'),
-    // 'hours'    => 'Senin sampai Jumat, 09.00 sampai 17.00 WIB',
-// ],
     
 ];
